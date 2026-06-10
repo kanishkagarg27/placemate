@@ -36,7 +36,7 @@ export default function Upload() {
       formData.append('jobDescription', jd);
 
       const user = JSON.parse(localStorage.getItem('user'));
-      const res = await fetch('http://localhost:5000/api/resume/analyze', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000/api'}/resume/analyze`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${user.token}` },
         body: formData,
