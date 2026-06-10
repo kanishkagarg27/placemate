@@ -16,6 +16,13 @@ app.use('/api/auth', authRoutes);
 app.use('/api/interview', interviewRoutes);
 app.use('/api/resume', resumeRoutes);
 app.use('/api/intel', intelRoutes);
+app.use(cors({
+  origin: [
+    'http://localhost:5173',
+    process.env.CLIENT_URL,
+  ],
+  credentials: true,
+}));
 app.get('/', (req, res) => res.send('PlaceMate API running'));
 
 app.listen(process.env.PORT || 5000, () =>
